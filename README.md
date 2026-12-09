@@ -81,13 +81,17 @@ jobs:
       checkout_fetch_depth: 1
       image_name: ${{ needs.setup.outputs.image_name }}   # eg ghcr.io/kosli-demo/base
       image_tag: ${{ needs.setup.outputs.image_tag }}
-      kosli_host: ${{ inputs.kosli_host }}
+      kosli_host: ${{ needs.setup.outputs.kosli_host }}   # eg https://app.kosli.com
       kosli_flow: ${{ needs.setup.outputs.kosli_flow }}
       kosli_trail: ${{ needs.setup.outputs.kosli_trail }}
       kosli_reference_name: artifact
     secrets:
-      kosli_api_token: ${{ inputs.kosli_api_token || secrets.kosli_api_token }}
+      kosli_api_token: ${{ secrets.KOSLI_API_TOKEN_PROD }}
 ```
+
+Pass `kosli_api_token` from a secret, never from a workflow input. The inputs of
+a `workflow_dispatch` run are shown in plain text in its logs, which are public
+in a public repo.
 
 ## Versioning
 
